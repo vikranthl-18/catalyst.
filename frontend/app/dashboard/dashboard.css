@@ -1,0 +1,922 @@
+/* Catalyst app design system.
+   This file is ONLY imported by the dashboard route, so the global landing-page
+   stylesheet (element selectors on header/body/button and arbitrary utility
+   overrides) can never leak in here. Everything is sourced from one token set
+   so the app stays visually coherent. */
+
+.catalyst-app {
+  /* Core surface tokens */
+  --cv-bg: #0a0e15;
+  --cv-panel: #0f141d;
+  --cv-card: #121820;
+  --cv-card-2: #161d27;
+  --cv-line: rgba(255, 255, 255, 0.07);
+  --cv-line-strong: rgba(255, 255, 255, 0.11);
+  --cv-text: #f4f7fb;
+  --cv-text-2: #a6aebc;
+  --cv-text-3: #6b7480;
+
+  --cv-accent: #34d399;
+  --cv-accent-ink: #06231a;
+  --cv-up: #57d39a;
+  --cv-down: #f2657e;
+  --cv-neutral: #9fb3c8;
+
+  --cv-radius-card: 18px;
+  --cv-radius-row: 13px;
+  --cv-radius-tab: 11px;
+  --cv-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 10px 30px rgba(0, 0, 0, 0.35);
+
+  box-sizing: border-box;
+  background: var(--cv-bg);
+  color: var(--cv-text);
+  font-family: var(--font-geist-sans), Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.catalyst-app *,
+.catalyst-app *::before,
+.catalyst-app *::after {
+  box-sizing: border-box;
+}
+
+/* ---------------------------------------------------------------- App bar */
+.catalyst-app .ca-appbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 72px;
+  padding: 0 16px;
+  background: rgba(10, 14, 21, 0.85);
+  border-bottom: 1px solid var(--cv-line);
+  position: relative;
+  z-index: 20;
+}
+
+.catalyst-app .ca-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.catalyst-app .ca-brand-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 10px;
+  background: var(--cv-accent);
+  color: var(--cv-accent-ink);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.catalyst-app .ca-brand-name {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.catalyst-app .ca-brand-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 5px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.catalyst-app .ca-brand-status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cv-accent);
+  box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6);
+  animation: ca-pulse 2.2s infinite;
+}
+
+@keyframes ca-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.45); }
+  70% { box-shadow: 0 0 0 6px rgba(52, 211, 153, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+}
+
+.catalyst-app .ca-appbar-spacer {
+  flex: 1 1 auto;
+}
+
+.catalyst-app .ca-join {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 13px;
+  border-radius: var(--cv-radius-tab);
+  background: var(--cv-accent);
+  color: var(--cv-accent-ink);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.catalyst-app .ca-join:hover { opacity: 0.92; }
+.catalyst-app .ca-join:active { transform: scale(0.98); }
+
+.catalyst-app .ca-avatar {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border-radius: 50%;
+  background: rgba(52, 211, 153, 0.14);
+  color: var(--cv-accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.catalyst-app .ca-iconbtn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--cv-radius-tab);
+  border: 1px solid var(--cv-line);
+  background: transparent;
+  color: var(--cv-text-2);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.catalyst-app .ca-iconbtn:hover {
+  background: var(--cv-card-2);
+  border-color: var(--cv-line-strong);
+  color: var(--cv-text);
+}
+
+/* ------------------------------------------------------- Pulse stats row */
+.catalyst-app .ca-panelheader {
+  padding: 24px 16px 16px;
+  border-bottom: 1px solid var(--cv-line);
+}
+
+.catalyst-app .ca-eyebrowrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.catalyst-app .ca-eyebrowrow svg { width: 14px; height: 14px; }
+
+.catalyst-app .ca-title {
+  margin-top: 10px;
+  font-size: 24px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.catalyst-app .ca-pulsestats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.catalyst-app .ca-statcard {
+  background: var(--cv-card);
+  border: 1px solid var(--cv-line);
+  border-radius: var(--cv-radius-card);
+  padding: 12px 14px;
+}
+
+.catalyst-app .ca-statlabel {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cv-text-3);
+}
+
+.catalyst-app .ca-statvalue {
+  margin-top: 8px;
+  font-size: 22px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.ca-statvalue.is-up { color: var(--cv-up); }
+.ca-statvalue.is-down { color: var(--cv-down); }
+
+/* ------------------------------------------------------------ Filter bar */
+.catalyst-app .ca-filterbar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-bottom: 1px solid var(--cv-line);
+}
+
+.catalyst-app .ca-segmented {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--cv-card);
+  border: 1px solid var(--cv-line);
+  border-radius: var(--cv-radius-card);
+}
+
+.catalyst-app .ca-segbtn {
+  flex: 1 1 0;
+  height: 34px;
+  border: 0;
+  border-radius: var(--cv-radius-tab);
+  background: transparent;
+  color: var(--cv-text-2);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.catalyst-app .ca-segbtn.is-active {
+  background: var(--cv-accent);
+  color: var(--cv-accent-ink);
+  font-weight: 700;
+}
+
+.catalyst-app .ca-filterrow {
+  display: flex;
+  gap: 8px;
+}
+
+.catalyst-app .ca-search {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.catalyst-app .ca-search svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 15px;
+  height: 15px;
+  color: var(--cv-text-3);
+  pointer-events: none;
+}
+
+.catalyst-app .ca-search input {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px 0 36px;
+  border: 1px solid var(--cv-line);
+  border-radius: var(--cv-radius-card);
+  background: var(--cv-card);
+  color: var(--cv-text);
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.catalyst-app .ca-search input::placeholder { color: var(--cv-text-3); }
+.catalyst-app .ca-search input:focus { border-color: rgba(52, 211, 153, 0.55); }
+
+.catalyst-app .ca-filterrow .ca-addbtn {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border: 0;
+  border-radius: var(--cv-radius-card);
+  background: var(--cv-accent);
+  color: var(--cv-accent-ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+.catalyst-app .ca-filterrow .ca-addbtn:hover { opacity: 0.92; }
+.catalyst-app .ca-filterrow .ca-addbtn svg { width: 17px; height: 17px; }
+
+/* ------------------------------------------------------------ Card list */
+.catalyst-app .ca-list {
+  padding: 14px;
+}
+
+.catalyst-app .ca-list-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.catalyst-app .ca-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 16px;
+  text-align: left;
+  background: var(--cv-card);
+  border: 1px solid var(--cv-line);
+  border-radius: var(--cv-radius-card);
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+}
+
+.catalyst-app .ca-card:hover {
+  border-color: var(--cv-line-strong);
+  background: var(--cv-card-2);
+}
+
+.catalyst-app .ca-card.is-active {
+  border-color: rgba(52, 211, 153, 0.5);
+  background: linear-gradient(180deg, rgba(52, 211, 153, 0.08), var(--cv-card));
+}
+
+.catalyst-app .ca-cardtop {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.catalyst-app .ca-ticker-wrap {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.catalyst-app .ca-tickerline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.catalyst-app .ca-ticker {
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+.catalyst-app .ca-sentiment {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.catalyst-app .ca-sentiment svg { width: 13px; height: 13px; }
+.catalyst-app .ca-sentiment.is-up { color: var(--cv-up); }
+.catalyst-app .ca-sentiment.is-down { color: var(--cv-down); }
+.catalyst-app .ca-sentiment.is-flat { color: var(--cv-neutral); }
+
+.catalyst-app .ca-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+
+.catalyst-app .ca-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 7px;
+  border-radius: 6px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--cv-text-2);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.catalyst-app .ca-chip.risk-low {
+  color: #63d798;
+  background: rgba(99, 215, 152, 0.12);
+}
+.catalyst-app .ca-chip.risk-mid {
+  color: #e6b863;
+  background: rgba(230, 184, 99, 0.12);
+}
+.catalyst-app .ca-chip.risk-high {
+  color: #ee8397;
+  background: rgba(238, 131, 151, 0.12);
+}
+
+.catalyst-app .ca-router {
+  flex: 0 0 auto;
+}
+
+.catalyst-app .ca-headline {
+  margin-top: 13px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--cv-text-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.catalyst-app .ca-goal {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--cv-line);
+}
+
+.catalyst-app .ca-goal-cell {
+  min-width: 0;
+}
+
+.catalyst-app .ca-goal-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cv-text-3);
+}
+
+.catalyst-app .ca-goal-value {
+  margin-top: 5px;
+  font-size: 13px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  color: var(--cv-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.catalyst-app .ca-goal-value.is-none { color: var(--cv-text-3); }
+.catalyst-app .ca-goal-value.is-up { color: var(--cv-up); }
+.catalyst-app .ca-goal-value.is-mid { color: var(--cv-neutral); }
+.catalyst-app .ca-goal-value.is-down { color: var(--cv-down); }
+
+.catalyst-app .ca-cardfoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.catalyst-app .ca-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+}
+.catalyst-app .ca-action::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.catalyst-app .ca-action.buy { color: var(--cv-up); background: rgba(99, 215, 152, 0.14); }
+.catalyst-app .ca-action.sell { color: var(--cv-down); background: rgba(242, 101, 126, 0.14); }
+.catalyst-app .ca-action.hold { color: #82b4e8; background: rgba(130, 180, 232, 0.14); }
+.catalyst-app .ca-action.wait { color: var(--cv-text-2); background: rgba(255, 255, 255, 0.06); }
+
+.catalyst-app .ca-rsi {
+  font-size: 11px;
+  color: var(--cv-text-3);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.catalyst-app .ca-rsi b {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 600;
+  color: var(--cv-text-2);
+}
+
+/* ------------------------------------------------------------- Ring gauge */
+.catalyst-app .ca-ring {
+  flex: 0 0 auto;
+  position: relative;
+}
+.catalyst-app .ca-ring svg { display: block; }
+
+.catalyst-app .ca-ring-num {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--cv-text);
+  line-height: 1;
+}
+
+/* ----------------------------------------------------------- Feed footer */
+.catalyst-app .ca-feedfoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-top: 1px solid var(--cv-line);
+  background: rgba(255, 255, 255, 0.012);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cv-text-3);
+}
+
+/* ------------------------------------------------------ Bottom navigation */
+.catalyst-app .ca-tabs {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 30;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-around;
+  height: 78px;
+  padding: 7px 8px 16px;
+  background: rgba(12, 16, 24, 0.94);
+  border-top: 1px solid var(--cv-line);
+  backdrop-filter: blur(12px);
+}
+
+.catalyst-app .ca-tabin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex: 1 1 0;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--cv-text-3);
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.catalyst-app .ca-tabin svg { width: 21px; height: 21px; }
+
+.catalyst-app .ca-tabin.is-active {
+  color: var(--cv-text);
+}
+
+.catalyst-app .ca-tabin .ca-pill {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 34px;
+  border-radius: 12px;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.catalyst-app .ca-tabin.is-active .ca-pill {
+  background: var(--cv-accent);
+  color: var(--cv-accent-ink);
+}
+
+/* ------------------------------------------------------------- Detail */
+.catalyst-app .ca-detail {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: var(--cv-bg);
+}
+
+.catalyst-app .ca-detailbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 60px;
+  flex: 0 0 60px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--cv-line);
+}
+
+.catalyst-app .ca-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  background: transparent;
+  color: var(--cv-text-2);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.catalyst-app .ca-back svg { width: 16px; height: 16px; }
+.catalyst-app .ca-back:hover { color: var(--cv-text); }
+
+.catalyst-app .ca-detailbar-spacer { flex: 1 1 auto; }
+
+.catalyst-app .ca-detitle {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cv-text-3);
+  white-space: nowrap;
+}
+
+.catalyst-app .ca-detailbody {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+.catalyst-app .ca-herocards {
+  border: 1px solid var(--cv-line);
+  border-radius: var(--cv-radius-card);
+  padding: 18px;
+  background: linear-gradient(150deg, rgba(52, 211, 153, 0.08), rgba(255, 255, 255, 0.02) 55%, rgba(242, 101, 126, 0.06));
+}
+
+.catalyst-app .ca-heroline {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.catalyst-app .ca-heroinfo {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.catalyst-app .ca-heroticker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.catalyst-app .ca-heroticker h1 {
+  font-size: 24px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.catalyst-app .ca-herosent {
+  height: 20px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 6px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.catalyst-app .ca-herosub {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--cv-text-3);
+}
+
+.catalyst-app .ca-heroaction {
+  margin-top: 14px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.catalyst-app .ca-heroaction .ca-iaction { margin-left: 6px; color: var(--cv-text-2); font-weight: 500; }
+
+.catalyst-app .ca-herohead {
+  margin-top: 14px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--cv-text-2);
+}
+
+.catalyst-app .ca-section {
+  margin-top: 14px;
+  border: 1px solid var(--cv-line);
+  border-radius: var(--cv-radius-card);
+  background: var(--cv-card);
+  padding: 16px;
+}
+
+.catalyst-app .ca-section-label {
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.catalyst-app .ca-section-copy {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--cv-text-2);
+}
+
+.catalyst-app .ca-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.catalyst-app .ca-metric {
+  border: 1px solid var(--cv-line);
+  border-radius: var(--cv-radius-row);
+  background: var(--cv-card);
+  padding: 12px 14px;
+}
+
+.catalyst-app .ca-metric-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cv-text-3);
+}
+
+.catalyst-app .ca-metric-value {
+  margin-top: 6px;
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Gauge bar */
+.catalyst-app .ca-gaugebar {
+  margin-top: 12px;
+  height: 7px;
+  border-radius: 99px;
+  background: var(--cv-card-2);
+  overflow: hidden;
+}
+
+.catalyst-app .ca-gaugebar > span {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--cv-down), var(--cv-neutral), var(--cv-up));
+}
+
+.catalyst-app .ca-gaugefoot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cv-text-3);
+}
+
+.catalyst-app .ca-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 46px;
+  margin-top: 14px;
+  border: 0;
+  border-radius: var(--cv-radius-card);
+  background: var(--cv-accent);
+  color: var(--cv-accent-ink);
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+.catalyst-app .ca-primary:hover { opacity: 0.92; }
+.catalyst-app .ca-primary:disabled { opacity: 0.5; cursor: default; }
+.catalyst-app .ca-primary svg { width: 15px; height: 15px; }
+
+.catalyst-app .ca-news {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.catalyst-app .ca-newshead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.catalyst-app .ca-newsitem {
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+  border-radius: var(--cv-radius-row);
+  border: 1px solid var(--cv-line);
+  background: var(--cv-card-2);
+  padding: 12px;
+}
+
+.catalyst-app .ca-newsscore {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 30px;
+  border-radius: 8px;
+  font-family: ui-monospace, monospace;
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.catalyst-app .ca-newstitle { flex: 1 1 auto; min-width: 0; font-size: 12px; line-height: 1.45; color: var(--cv-text-2); }
+.catalyst-app .ca-newscat { margin-top: 6px; font-size: 9px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cv-text-3); }
+
+/* Spinner + empty + busy */
+.catalyst-app .ca-spinner {
+  width: 22px;
+  height: 22px;
+  border: 2px solid rgba(52, 211, 153, 0.2);
+  border-top-color: var(--cv-accent);
+  border-radius: 50%;
+  animation: ca-spin 0.9s linear infinite;
+}
+
+@keyframes ca-spin { to { transform: rotate(360deg); } }
+
+.catalyst-app .ca-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 48px 20px;
+  text-align: center;
+}
+
+.catalyst-app .ca-center-title { font-size: 14px; font-weight: 650; }
+.catalyst-app .ca-center-sub { font-size: 12px; color: var(--cv-text-3); }
+
+.catalyst-app .ca-analyze-create {
+  width: 100%;
+  border: 1px dashed var(--cv-line-strong);
+  border-radius: 14px;
+  background: var(--cv-card);
+  color: var(--cv-accent);
+  font-size: 12px;
+  font-weight: 650;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  margin-top: 12px;
+}
+.catalyst-app .ca-analyze-create svg { width: 15px; height: 15px; }
+
+/* Desktop rail */
+.catalyst-app .ca-rail {
+  display: none;
+}
+
+.catalyst-app .ca-analyze-page { padding: 8px 16px 24px; }
+.catalyst-app .ca-pagewrap { max-width: 640px; margin: 0 auto; }
+
+/* Responsive: docked inspector + rail on wide screens */
+@media (min-width: 1024px) {
+  .catalyst-app .ca-tabs { display: none; }
+  .catalyst-app .ca-rail {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 220px;
+    border-right: 1px solid var(--cv-line);
+    background: var(--cv-panel);
+  }
+  .catalyst-app .ca-list { padding: 18px; }
+  .catalyst-app .ca-detailbody { padding: 18px; }
+}

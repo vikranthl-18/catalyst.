@@ -1,0 +1,25 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+venv/
+__pycache__/
+*.pyc
+*.log
+backend.log
+notifications.log
+server_log.txt
+.DS_Store
+.freebuff/
+
+# Secrets — never commit these (put keys in .env locally, share via
+# your secrets manager / a private channel, never via git)
+.env
+.env.*
+!.env.example
+
+# Databases — contain user, auth, and trade data
+*.db
+*.sqlite
+*.db-wal
+*.db-shm

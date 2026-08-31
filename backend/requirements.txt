@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+requests
+beautifulsoup4
+feedparser
+pydantic
+apscheduler
+textblob
+python-dotenv
+twilio
+backports.zoneinfo
+SQLAlchemy
+sib-api-v3-sdk
+
